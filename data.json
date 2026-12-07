@@ -1,12 +1,12 @@
 {
   "updated": "2026-12-07",
   "n_ih": 47,
-  "n_ac": 44,
-  "n_total": 91,
-  "n_pub": 87,
+  "n_ac": 45,
+  "n_total": 92,
+  "n_pub": 88,
   "n_prog": 4,
   "ih_pub": 45,
-  "ac_pub": 42,
+  "ac_pub": 43,
   "ih_prog": 2,
   "ac_prog": 2,
   "fmt_l": [
@@ -30,8 +30,8 @@
     1
   ],
   "usp_ac": [
-    14,
-    19,
+    15,
+    20,
     23
   ],
   "ih_tl": [
@@ -71,12 +71,12 @@
   "ac_tl": [
     "Aligners",
     "AI accuracy",
+    "Treatment outcomes",
     "SmartSTL & 3D models",
     "Oral hygiene & perio",
-    "Treatment outcomes",
     "Visits & chair time",
-    "Braces",
     "Patient experience",
+    "Braces",
     "Phase 1",
     "Screening & triage",
     "Team & workflow",
@@ -86,14 +86,14 @@
     "All treatments"
   ],
   "ac_tv": [
-    17,
+    18,
     14,
+    10,
     9,
     9,
     9,
-    8,
     7,
-    6,
+    7,
     3,
     2,
     2,
@@ -115,7 +115,7 @@
   ],
   "type_v": [
     19,
-    7,
+    8,
     7,
     3,
     2,
@@ -127,7 +127,7 @@
   "str_v": [
     0,
     7,
-    16,
+    17,
     18,
     1
   ],
@@ -135,7 +135,7 @@
     3,
     3,
     3,
-    17,
+    18,
     16
   ],
   "scatter": [
@@ -348,6 +348,11 @@
       "x": 2,
       "y": 3,
       "title": "Artificial Intelligence-Assisted Remote Monitoring in Childr"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "title": "Integration of digital technologies in orthodontic treatment"
     }
   ],
   "inhouse": [
@@ -1805,13 +1810,30 @@
       "summary": "Prospective pilot study (University of L'Aquila, Italy; Caruso S et al., 2026) comparing DentalMonitoring Observational Monitoring with a calibrated clinician's chairside exam for six findings (plaque, persistent calculus, minor food debris, mild gingivitis, satisfactory oral hygiene, staining) in 20 children with mixed dentition who were not in orthodontic treatment, at baseline, 6 and 12 months. Observed agreement was 65-95% at baseline, 65-100% at 6 months and 85-100% at 12 months, and the AI and the clinician never differed significantly (McNemar, all p >= 0.25). Chance-corrected agreement was variable: Cohen's kappa -0.14 to 0.64, only fair for food debris, gingivitis and overall hygiene; near-zero kappa for rare findings reflects the kappa paradox. Both methods showed plaque and food debris falling and satisfactory hygiene rising over 12 months. The authors see DM as a complementary follow-up tool whose output should be reviewed by a clinician, and call for larger validation studies. No financial relationship with DM declared.",
       "sample": "20 children aged 9-12 (mixed dentition, no orthodontic treatment), assessed at baseline, 6 and 12 months",
       "limits": "Small pilot (n=20, no power calculation); single examiner; low prevalence made kappa unstable or not computable; interval between home scan and exam not recorded; no sensitivity/specificity reported"
+    },
+    {
+      "title": "Integration of digital technologies in orthodontic treatment of children and adolescents: a prospective non-randomized comparative study on personalized therapy in the 12-18 age group",
+      "journal": "Frontiers in Medicine",
+      "usp": "Practice Optimization & Growth, Clinical control",
+      "topic": "Aligners, Visits & chair time, Treatment outcomes, Patient experience",
+      "type": "Comparative Study (DM vs no DM)",
+      "status": "Published",
+      "date": "2026",
+      "strength": 3,
+      "sentiment": 4,
+      "country": "Global",
+      "url": "https://doi.org/10.3389/fmed.2026.1853221",
+      "url2": "https://drive.google.com/file/d/1kc4A5JJW0QXFId8wj9WW9z5-lKIJ6dfs/view?usp=sharing",
+      "summary": "Prospective non-randomized comparative study (Sechenov University, Moscow; Li J et al., 2026) in 78 adolescents aged 12-18 with mild-to-moderate mandibular crowding, followed 24 weeks: 39 treated with conventional fixed appliances and 39 with a digital pathway combining iTero scanning, ClinCheck planning, Invisalign aligners and weekly DentalMonitoring scans with AI alerts and remote feedback. Alignment was comparable: Little's Irregularity Index fell 5.09 ± 0.57 mm (digital) vs 4.29 ± 0.37 mm (braces), a 0.80 mm difference below the prespecified 1.2 mm clinical-relevance threshold. The digital pathway needed fewer in-office visits (2.46 vs 4.46, p < 0.001; 64% vs 8% finished with ≤ 2 visits), less chair time (93 vs 171 min, p < 0.001), a shorter alignment phase (21.4 vs 24.0 weeks) and fewer unplanned/emergency visits (1/39 = 2.6% vs 6/39 = 15.4%, p = 0.108). Patient satisfaction 8.85 vs 6.97/10; caregivers 'very satisfactory' 92.3% vs 69.2% (p = 0.019). 84.6% of DM patients triggered at least one remote alert or intervention. Authors: gains belong to the whole pathway (appliance + planning + monitoring), not to remote monitoring alone; RCTs with longer follow-up needed. No conflicts declared, no funding.",
+      "sample": "78 adolescents (12-18 y), 39 braces vs 39 Invisalign + DentalMonitoring, 24 weeks, single centre (Moscow)",
+      "limits": "Non-randomized allocation under routine conditions; appliance type, planning method and monitoring strategy differ at once, so no isolated DM effect; single non-blinded examiner; 24-week follow-up only; adherence measured differently in each arm"
     }
   ],
   "cov_treat": [
     {
       "t": "Aligners",
       "ih": 15,
-      "ac": 17
+      "ac": 18
     },
     {
       "t": "Braces",
@@ -1843,7 +1865,7 @@
     {
       "t": "Visits & chair time",
       "ih": 19,
-      "ac": 8
+      "ac": 9
     },
     {
       "t": "Emergencies & breakages",
@@ -1853,7 +1875,7 @@
     {
       "t": "Treatment outcomes",
       "ih": 6,
-      "ac": 9
+      "ac": 10
     },
     {
       "t": "Clinical case management",
@@ -1878,7 +1900,7 @@
     {
       "t": "Patient experience",
       "ih": 4,
-      "ac": 6
+      "ac": 7
     },
     {
       "t": "Team & workflow",
@@ -1923,13 +1945,13 @@
     },
     {
       "type": "Comparative Study (DM vs no DM)",
-      "n": 7,
+      "n": 8,
       "by": [
         0,
         0,
         1,
         0,
-        5,
+        6,
         1
       ]
     },
