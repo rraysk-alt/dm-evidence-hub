@@ -16,6 +16,15 @@ function isAllowed(email?: string | null): boolean {
   return e.endsWith(`@${ALLOWED_DOMAIN}`) || ADMIN_EMAILS.includes(e);
 }
 
+// Who can open the Chat questions page.
+const OWNER_EMAIL = "r.skafi@dental-monitoring.com";
+
+export function isAdmin(email?: string | null): boolean {
+  if (!email) return false;
+  const e = email.toLowerCase();
+  return e === OWNER_EMAIL || ADMIN_EMAILS.includes(e);
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
   trustHost: true, // Vercel sets the host header; required for v5 behind their proxy

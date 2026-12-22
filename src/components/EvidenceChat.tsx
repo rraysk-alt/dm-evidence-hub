@@ -31,7 +31,7 @@ type Msg = {
 const OPTION_RE = /\*\*(\d)\*\*\s*(?:→|->|–|-)\s*([^\n]+)/g;
 
 /** Split a bot answer into the main body and the trailing "What next?" options. */
-function parseBotMessage(raw: string): Msg {
+export function parseBotMessage(raw: string): Msg {
   const parts = raw.split(/\n\s*---\s*\n/);
   if (parts.length > 1) {
     const tail = parts[parts.length - 1];
@@ -166,7 +166,7 @@ function CopyableBlock({ children, className = "" }: { children: React.ReactNode
   );
 }
 
-const mdComponents = {
+export const mdComponents = {
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
       {...props}
