@@ -8,12 +8,45 @@ import path from "node:path";
 // To update: replace content/pages/ecosystem.html and redeploy.
 export const dynamic = "force-static";
 
+// This page doesn't use the Hub layout, so it needs its own PostHog visit event.
+// Same settings as PostHogProvider: identify the rep first, then one $pageview.
+function trackingScript(key: string): string {
+  return `<script>
+(function(){
+  var ph = window.posthog = window.posthog || [];
+  if (ph.__SV) return;
+  ph._i = []; ph.__SV = 1;
+  ph.init = function(key, config){
+    var s = document.createElement("script");
+    s.async = true; s.src = "/ingest/static/array.js";
+    document.head.appendChild(s);
+    ph._i.push([key, config, "posthog"]);
+  };
+  ph.people = ph.people || [];
+  ph.init(${JSON.stringify(key)}, {
+    api_host: "/ingest", ui_host: "https://eu.posthog.com",
+    person_profiles: "identified_only", capture_pageview: false, capture_pageleave: true,
+    loaded: function(client){
+      fetch("/api/auth/session").then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(session){
+        var u = session && session.user;
+        if (u && u.email) client.identify(u.email, { email: u.email, name: u.name || undefined });
+        client.capture("$pageview", { $current_url: location.href });
+      });
+    }
+  });
+})();
+</script>`;
+}
+
 export async function GET() {
   const html = await readFile(
     path.join(process.cwd(), "content/pages/ecosystem.html"),
     "utf8",
   );
-  return new Response(html, {
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  // Function replacement: a plain string would treat "$p" etc. as a pattern.
+  const page = key ? html.replace("</body>", () => `${trackingScript(key)}\n</body>`) : html;
+  return new Response(page, {
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });
 }

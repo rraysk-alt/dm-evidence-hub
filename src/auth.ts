@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import { isPageOpen, recordVisit } from "@/lib/visits";
 
 // Reps sign in with their DM Google Workspace account. Anyone whose email is
 // not on the company domain (or explicitly allow-listed as an admin) is rejected,
@@ -16,7 +18,7 @@ function isAllowed(email?: string | null): boolean {
   return e.endsWith(`@${ALLOWED_DOMAIN}`) || ADMIN_EMAILS.includes(e);
 }
 
-// Who can open the Chat questions page.
+// Who can open the Chat questions and Visitors pages.
 const OWNER_EMAIL = "r.skafi@dental-monitoring.com";
 
 export function isAdmin(email?: string | null): boolean {
@@ -40,8 +42,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return isAllowed(profile?.email);
     },
     // Redirect rejected users back to the sign-in page with an error flag.
-    authorized({ auth }) {
-      return !!auth?.user;
+    // Also logs signed-in page opens, after the response is sent so it adds no
+    // delay. Done here rather than by wrapping the middleware: with a wrapper,
+    // Auth.js skips its own redirect to /signin and the gate would stop working.
+    authorized({ auth, request }) {
+      const user = auth?.user;
+      if (user?.email && isPageOpen(request)) {
+        const visit = {
+          email: user.email.toLowerCase(),
+          name: user.name ?? "",
+          path: request.nextUrl.pathname,
+        };
+        after(() => recordVisit(visit));
+      }
+      return !!user;
     },
   },
 });
