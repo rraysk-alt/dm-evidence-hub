@@ -53,7 +53,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           name: user.name ?? "",
           path: request.nextUrl.pathname,
         };
-        after(() => recordVisit(visit));
+        const headers = new Headers(request.headers);
+        after(() => recordVisit(visit, headers));
       }
       return !!user;
     },

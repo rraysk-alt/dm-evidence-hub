@@ -8,8 +8,8 @@ import path from "node:path";
 // To update: replace content/pages/ecosystem.html and redeploy.
 export const dynamic = "force-static";
 
-// This page doesn't use the Hub layout, so it needs its own PostHog visit event.
-// Same settings as PostHogProvider: identify the rep first, then one $pageview.
+// This page doesn't use the Hub layout, so it needs its own PostHog setup, with the
+// same settings as PostHogProvider: logged-in page views are sent by the server.
 function trackingScript(key: string): string {
   return `<script>
 (function(){
@@ -30,7 +30,7 @@ function trackingScript(key: string): string {
       fetch("/api/auth/session").then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(session){
         var u = session && session.user;
         if (u && u.email) client.identify(u.email, { email: u.email, name: u.name || undefined });
-        client.capture("$pageview", { $current_url: location.href });
+        else client.capture("$pageview", { $current_url: location.href });
       });
     }
   });

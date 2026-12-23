@@ -42,7 +42,8 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Explicit $pageview on first load and on every App Router navigation.
+// $pageview for people who aren't logged in, on first load and on every App Router
+// navigation. Logged-in page views are sent by the server (see lib/visits.ts).
 function PageViews() {
   const ph = usePostHog();
   const pathname = usePathname();
@@ -51,11 +52,9 @@ function PageViews() {
 
   useEffect(() => {
     if (!ph || !pathname) return;
-    // Hold until the session resolves. <Identify/> is rendered above us, so its
-    // effect runs first and attaches the rep — capturing earlier would send the
-    // first pageview of every visit anonymously, and `identified_only` never
-    // back-links those, which is what left ~11% of landing views unattributed.
-    if (status === "loading") return;
+    // Hold until we know whether the visitor is logged in, or a rep's first page
+    // would be counted here as well as by the server.
+    if (status !== "unauthenticated") return;
     // Guard against a session refetch re-firing this for the same route.
     if (lastCaptured.current === pathname) return;
     lastCaptured.current = pathname;

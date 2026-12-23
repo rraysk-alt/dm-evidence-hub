@@ -10,6 +10,7 @@ export async function POST(req: Request) {
   const path = (await req.text()).slice(0, 300);
   if (!/^\/[\w\-/]*$/.test(path)) return new Response(null, { status: 400 });
   const visit = { email: user.email.toLowerCase(), name: user.name ?? "", path };
-  after(() => recordVisit(visit));
+  const headers = new Headers(req.headers);
+  after(() => recordVisit(visit, headers));
   return new Response(null, { status: 204 });
 }
